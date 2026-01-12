@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎉 EXPLOSIVE BIRTHDAY PARTY 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", cursive;
+      overflow: hidden;
+      text-align: center;
+      animation: rainbow 10s infinite linear;
+      color: white;
+      position: relative;
+      height: 100vh;
+    }
+
+    @keyframes rainbow {
+      0% { background: red; }
+      16% { background: orange; }
+      32% { background: yellow; color: black; }
+      48% { background: green; }
+      64% { background: blue; }
+      80% { background: indigo; }
+      100% { background: violet; }
+    }
+
+    h1 { font-size: 4rem; animation: bounce 1s infinite; cursor: pointer; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);} }
+
+    button { font-size:1.5rem; padding:15px 25px; background:hotpink; border:none; border-radius:20px; cursor:pointer; box-shadow:0 0 20px yellow; margin:20px; transition: transform 0.3s; }
+    button:hover { transform: scale(1.2) rotate(10deg); }
+
+    /* Unicorns */
+    .unicorn {
+      position: absolute;
+      font-size: 6rem;
+      animation: jump 1s infinite ease-in-out;
+    }
+    @keyframes jump {
+      0%,100% { transform: translateY(0); }
+      25% { transform: translateY(-120px) rotate(-20deg); }
+      50% { transform: translateY(0) rotate(20deg); }
+      75% { transform: translateY(-80px) rotate(-10deg); }
+    }
+
+    /* Hearts */
+    .heart {
+      position: absolute;
+      font-size: 3rem;
+      animation: float linear infinite;
+      opacity: 0.9;
+      cursor: pointer;
+      text-shadow: 1px 1px 4px pink;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity:1; }
+      100% { transform: translateY(-50px) rotate(360deg); opacity:0; }
+    }
+
+    /* Friend face */
+    #friendFace {
+      width: 200px;
+      border-radius:50%;
+      cursor:pointer;
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      border:5px solid hotpink;
+      box-shadow:0 0 25px yellow;
+    }
+
+    /* Paragraph popup */
+    #popup {
+      display: none; position: fixed; top:50%; left:50%; transform: translate(-50%,-50%);
+      background: rgba(255,255,255,0.95); color:#ff1493; padding:30px; border-radius:25px;
+      font-size:1.3rem; box-shadow:0 0 50px hotpink; max-width:600px; text-align:center; z-index:10000;
+    }
+    #popup button { margin-top:15px; background: hotpink; border-radius:15px; padding:10px 20px; box-shadow:0 0 15px yellow; border:none; cursor:pointer; }
+
+    /* Cake */
+    #cake { font-size:6rem; cursor:pointer; margin-top:30px; }
+
+    /* Film strip */
+    #filmStripContainer {
+      position:absolute; bottom:10%; left:0; width:100%; overflow:hidden; height:120px;
+    }
+    #filmStrip {
+      display:flex;
+      position:absolute; left:0; height:100px;
+    }
+    #filmStrip img {
+      height:100px;
+      margin-right:10px;
+      border:5px solid white;
+      border-radius:10px;
+      cursor:pointer;
+      box-shadow: 0 0 20px yellow;
+    }
+
+    /* "Ấn vào đây" */
+    #pressHere {
+      position: absolute;
+      top:5%;
+      left:50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      color: yellow;
+      font-weight: bold;
+      text-shadow: 2px 2px 10px hotpink;
+      animation: bounceArrow 1s infinite;
+    }
+    @keyframes bounceArrow {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio autoplay loop style="display:none">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Press here -->
+  <div id="pressHere">Ấn vào đây ⬇️</div>
+
+  <!-- Multiple unicorns -->
+  <div id="unicornContainer"></div>
+
+  <h1 onclick="party()">🎂 HAPPY BIRTHDAY!!! 🎂</h1>
+
+  <!-- Friend face -->
+  <img id="friendFace" src="face.png" alt="Friend">
+
+  <!-- Paragraph popup -->
+  <div id="popup">
+    Dear my favorite designer, photoshoper, xingtuer, filmer 💖,<br><br>
+    Happy birthday! Ở nơi ấy hẳn lạnh lắm chồng nhớ mặc áo ấm đừng để bị cảm còn chỉnh ảnh cho các vợ nha.
+    So grateful to have you as a friend and a nô lệ chỉnh ảnh <br><br>
+    Love always,<br>
+    From động đáng yêu with love ở nhiều quốc gia lộn xộn 💕
+    <br><button onclick="closePopup()">Close</button>
+  </div>
+
+  <!-- Cake -->
+  <div id="cake" onclick="cakeConfetti()">🎂</div>
+
+  <!-- Film strip with 10 pictures -->
+  <div id="filmStripContainer">
+    <div id="filmStrip">
+      <img src="pic1.jpg" alt="">
+      <img src="pic2.jpg" alt="">
+      <img src="pic3.jpg" alt="">
+      <img src="pic4.jpg" alt="">
+      <img src="pic5.jpg" alt="">
+      <img src="pic6.jpg" alt="">
+      <img src="pic7.jpg" alt="">
+      <img src="pic8.jpg" alt="">
+      <img src="pic9.jpg" alt="">
+      <img src="pic10.jpg" alt="">
+    </div>
+  </div>
+
+  <script>
+    // Multiple unicorns
+    const unicornContainer = document.getElementById('unicornContainer');
+    const unicorns = [];
+    for(let i=0;i<6;i++){ // 6 unicorns for max chaos
+      let u = document.createElement('div');
+      u.className='unicorn';
+      u.innerText='🦄';
+      u.style.top=(50+Math.random()*35)+'%';
+      unicornContainer.appendChild(u);
+      unicorns.push({el:u,x:-100-Math.random()*500,speed:2+Math.random()*3});
+    }
+    function moveUnicorns(){
+      unicorns.forEach(u=>{
+        u.x+=u.speed;
+        if(u.x>window.innerWidth+150) u.x=-150-Math.random()*500;
+        u.el.style.left=u.x+'px';
+      });
+      requestAnimationFrame(moveUnicorns);
+    }
+    moveUnicorns();
+
+    // Hearts
+    function createHeart(){
+      let h = document.createElement('div');
+      h.className='heart';
+      h.innerText='💖';
+      h.style.left=Math.random()*window.innerWidth+'px';
+      h.style.fontSize=(Math.random()*3+2)+'rem';
+      h.style.animationDuration=(Math.random()*3+3)+'s';
+      h.addEventListener('click', ()=>{ h.remove(); new Audio("https://www.myinstants.com/media/sounds/bell-ring-01.mp3").play(); });
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),6000);
+    }
+    setInterval(createHeart,100); // lots of hearts
+
+    // Cake confetti
+    function cakeConfetti(){
+      for(let i=0;i<80;i++){
+        let c = document.createElement("div");
+        c.className="confetti";
+        c.innerText="✨🎊💖";
+        c.style.left=Math.random()*window.innerWidth+"px";
+        c.style.fontSize=(Math.random()*3+1)+"rem";
+        c.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+      }
+      new Audio("https://www.myinstants.com/media/sounds/bell-ring-01.mp3").play();
+    }
+
+    // Header emojis chaos
+    function party(){
+      for(let i=0;i<50;i++){
+        let emoji = document.createElement("div");
+        emoji.className="confetti";
+        emoji.innerText="🎉🎈🤡🦄🌈🍰💖"[Math.floor(Math.random()*8)];
+        emoji.style.left=Math.random()*window.innerWidth+"px";
+        emoji.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(emoji);
+        setTimeout(()=>emoji.remove(),4000);
+      }
+      new Audio("https://www.myinstants.com/media/sounds/windows-xp-error.mp3").play();
+    }
+
+    // Friend face click → paragraph
+    document.getElementById('friendFace').addEventListener('click',()=>{
+      document.getElementById('popup').style.display='block';
+    });
+    function closePopup(){ document.getElementById('popup').style.display='none'; }
+
+    // Film strip animation
+    const filmStrip = document.getElementById('filmStrip');
+    let stripX = 0;
+    function moveFilmStrip(){
+      stripX -= 3; // scroll speed
+      if(stripX <= -filmStrip.scrollWidth/2) stripX = 0;
+      filmStrip.style.transform = `translateX(${stripX}px)`;
+      requestAnimationFrame(moveFilmStrip);
+    }
+    moveFilmStrip();
+  </script>
+</body>
+</html>
